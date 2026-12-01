@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Materials List | Singh's Resin Art</title><style>
+:root{--wine:#782b3b;--wine-dark:#57202c;--cream:#faf7f3;--border:#e8e0d9;--text:#302725;--muted:#766b66;--green:#207348;--red:#a72e38;--gold:#a98b54}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--text);font-family:Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:7px;padding:10px 14px;background:var(--wine);color:#fff}button:hover{background:var(--wine-dark)}button:disabled{opacity:.55;cursor:wait}input,select,textarea{width:100%;padding:10px 11px;border:1px solid var(--border);border-radius:7px;background:#fff;color:var(--text)}textarea{min-height:92px;resize:vertical}label{display:block;font-size:13px;font-weight:700;margin:0 0 6px}
+.topbar{background:#fff;border-bottom:1px solid var(--border);padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-size:21px;font-weight:700;color:var(--wine)}.subtitle{font-size:13px;color:var(--muted);margin-top:4px}.toplinks{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.toplinks a{color:var(--wine);font-size:13px;text-decoration:none}main{width:min(1450px,100%);margin:auto;padding:24px 18px 50px}.panel,.stat{background:#fff;border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:18px}.login-panel{max-width:430px;margin:70px auto}.hidden{display:none!important}h1{font-size:25px;margin:0 0 7px}h2{font-size:18px;margin:0 0 15px}h3{font-size:15px;margin:18px 0 10px}.muted,.hint{color:var(--muted)}.hint{font-size:12px}.field{margin:12px 0}.message{font-size:13px;margin-top:12px;white-space:pre-wrap}.error{color:var(--red)}.success{color:var(--green)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:18px 0}.stat{padding:15px;margin:0}.stat-label{font-size:12px;color:var(--muted)}.stat-value{font-size:25px;font-weight:700;margin-top:7px}.toolbar{display:grid;grid-template-columns:minmax(200px,1.5fr) repeat(2,minmax(150px,1fr)) auto;gap:10px;margin-bottom:15px}.toolbar-actions{display:flex;gap:8px}.secondary{background:#eee8e3;color:var(--text)}.secondary:hover{background:#e1d8d0}.danger{background:#a72e38}.danger:hover{background:#84232c}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.full{grid-column:1/-1}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:12px 9px;border-bottom:1px solid var(--border);white-space:nowrap}th{font-size:11px;color:var(--muted);text-transform:uppercase}tbody tr:hover{background:#fcfaf8}.pill{display:inline-block;padding:5px 9px;border-radius:20px;background:#f4ead6;color:#77531a;font-size:11px;text-transform:capitalize}.pill.green{background:#dff4e8;color:#17633e}.pill.red{background:#fde5e5;color:#982b34}.pill.gray{background:#f0ece8;color:#645851}.empty{padding:20px;text-align:center;color:var(--muted)}.order-layout{display:grid;grid-template-columns:1.05fr .95fr;gap:18px}.subpanel{border:1px solid var(--border);border-radius:9px;padding:15px;margin-top:14px}.detail-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.detail strong{font-size:12px;color:var(--muted)}.detail div{margin-top:5px;overflow-wrap:anywhere;font-size:14px}.history-item{padding:11px;border:1px solid var(--border);border-radius:8px;margin:8px 0}.history-title{font-weight:700;font-size:13px}.history-meta{font-size:11px;color:var(--muted);margin-top:4px}.footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:900px){.stats{grid-template-columns:repeat(3,1fr)}.toolbar{grid-template-columns:1fr 1fr}.toolbar input{grid-column:span 2}.order-layout{grid-template-columns:1fr}.detail-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:620px){.topbar{padding:13px;align-items:flex-start}.brand{font-size:18px}main{padding:14px 10px}.panel{padding:15px}.stats,.toolbar,.form-grid,.detail-grid{grid-template-columns:1fr}.toolbar input{grid-column:auto}.toolbar-actions{display:grid;grid-template-columns:1fr 1fr}.full{grid-column:auto}}
+
+
+.page-list #entryPanel{display:none}
+.page-list .order-layout{display:block}
+.page-list #listPanel{width:100%;max-width:none}
+.page-list .table-wrap{width:100%;overflow-x:auto}
+.page-list table{width:100%;table-layout:auto}
+.page-list th,.page-list td{padding:12px 10px}
+.status-select{min-width:132px;padding:7px 28px 7px 9px;border:1px solid var(--border);border-radius:18px;background:#fff;color:var(--ink);font:inherit;font-size:12px;cursor:pointer}
+.status-select:disabled{opacity:.6;cursor:wait}
+#detailPanel.modal-overlay{position:fixed;inset:0;z-index:1000;background:rgba(25,18,18,.58);padding:24px;overflow-y:auto;display:flex;align-items:flex-start;justify-content:center}
+#detailPanel.modal-overlay.hidden{display:none}
+#detailPanel .modal-card{width:min(1100px,100%);margin:auto;background:#fff;border-radius:14px;padding:22px;box-shadow:0 18px 60px rgba(0,0,0,.25)}
+@media(max-width:620px){#detailPanel.modal-overlay{padding:8px}#detailPanel .modal-card{padding:14px}}
+
+.page-form .stats,.page-form #listPanel,.page-form #detailPanel{display:none!important}
+.page-form #entryPanel{width:100%}
+.page-form .order-layout{display:block}
+
+.app-shell{display:none}.page-intro{margin-bottom:18px}.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.toolbar>*{flex:1;min-width:150px}.toolbar button{flex:0 0 auto}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{margin:8px 0}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}.stat{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px}.stat-label{font-size:12px;color:var(--muted)}.stat-value{font-size:24px;font-weight:700;margin-top:7px;overflow-wrap:anywhere}.low{color:var(--red);font-weight:700}.ok{color:var(--green);font-weight:700}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--border);white-space:nowrap}th{font-size:11px;color:var(--muted);text-transform:uppercase}.pill{display:inline-block;padding:5px 9px;border-radius:20px;background:#f4ead6;color:#77531a;font-size:11px}.pill.green{background:#dff4e8;color:#17633e}.pill.red{background:#fde5e5;color:#982b34}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.secondary{background:#eee8e3;color:var(--text)}.secondary:hover{background:#e1d8d0}.danger{background:#a72e38}.message{font-size:13px;margin-top:10px;white-space:pre-wrap}.error{color:var(--red)}.success{color:var(--green)}.muted{color:var(--muted)}.chart-wrap{height:320px;position:relative}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:850px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.topbar{padding:13px;align-items:flex-start}.toplinks{gap:9px}main{padding:14px 10px}.panel{padding:15px}.form-grid,.stats{grid-template-columns:1fr}.chart-wrap{height:260px}}
+
+.app-shell{display:none}.page-intro{margin-bottom:18px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.toolbar>*{min-width:160px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+.stat{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;margin:0}
+.stat-label{font-size:12px;color:var(--muted)}.stat-value{font-size:24px;font-weight:700;margin-top:7px}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--border);white-space:nowrap}
+th{font-size:11px;color:var(--muted);text-transform:uppercase}
+.pill{display:inline-block;padding:5px 9px;border-radius:20px;background:#f4ead6;color:#77531a;font-size:11px}
+.pill.green{background:#dff4e8;color:#17633e}.pill.red{background:#fde5e5;color:#982b34}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{margin:8px 0}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.secondary{background:#eee8e3;color:var(--text)}
+.secondary:hover{background:#e1d8d0}.message{font-size:13px;margin-top:10px;white-space:pre-wrap}
+.error{color:var(--red)}.success{color:var(--green)}.muted,.hint{color:var(--muted)}.hint{font-size:12px}
+.empty{padding:20px;text-align:center;color:var(--muted)}.footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:850px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.topbar{padding:13px;align-items:flex-start}.toplinks{gap:9px}main{padding:14px 10px}.panel{padding:15px}.form-grid,.stats{grid-template-columns:1fr}.toolbar{display:grid;grid-template-columns:1fr}.toolbar>*{width:100%}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="js/supabase-config.js"></script>
+</head><body>
+<header class="topbar"><div><div class="brand">Singh's Resin Art</div><div class="subtitle">Daily team inventory view</div></div>
+<div class="toplinks"><a href="materials-list.html">Materials List</a><a href="materials-form.html">Manage Materials</a><a href="manual-orders.html">Manual Orders</a><a href="business-dashboard.html">Business Dashboard</a><a href="admin-custom-orders.html">Custom enquiries</a><a href="admin-orders.html">Supplies orders</a><button id="signOutBtn" class="secondary hidden" type="button">Sign out</button></div></header>
+<main>
+<section id="loginPanel" class="panel login-panel"><h1>Team login</h1><p class="muted">Sign in using your authorised Singh's Resin Art account.</p>
+<form id="loginForm"><div class="field"><label for="email">Email address</label><input id="email" type="email" autocomplete="username" required></div>
+<div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required></div>
+<button id="loginBtn" type="submit" style="width:100%">Sign in</button><div id="loginMessage" class="message" role="status"></div></form></section>
+<div id="app" class="app-shell">
+<section class="panel page-intro"><h1>Materials List</h1><p class="muted">Daily stock reference for the Singh's Resin Art team. This page is view-only.</p></section>
+<section class="stats">
+<div class="stat"><div class="stat-label">Active materials</div><div class="stat-value" id="statMaterials">0</div></div>
+<div class="stat"><div class="stat-label">Low stock</div><div class="stat-value" id="statLow">0</div></div>
+<div class="stat"><div class="stat-label">Out of stock</div><div class="stat-value" id="statOut">0</div></div>
+<div class="stat"><div class="stat-label">Estimated stock value</div><div class="stat-value" id="statValue">₹0</div></div>
+</section>
+<section class="panel"><div class="section-head"><h2>Current inventory</h2><div class="toolbar">
+<input id="search" placeholder="Search material or supplier"><select id="categoryFilter"><option value="all">All categories</option></select>
+<select id="stockFilter"><option value="all">All stock levels</option><option value="low">Low stock</option><option value="out">Out of stock</option><option value="healthy">In stock</option></select>
+<button id="refreshBtn" class="secondary" type="button">Refresh</button><button id="exportBtn" class="secondary" type="button">Export CSV</button><button id="printBtn" class="secondary" type="button">Print</button>
+</div></div><div id="listMessage" class="message"></div>
+<div class="table-wrap"><table><thead><tr><th>Material</th><th>Category</th><th>Available stock</th><th>Minimum stock</th><th>Unit cost</th><th>Supplier</th><th>Stock status</th><th>Last updated</th></tr></thead><tbody id="materialsRows"><tr><td colspan="8" class="muted">Loading…</td></tr></tbody></table></div>
+<p class="hint">This page does not provide editing controls. Contact the inventory manager to correct stock or material details.</p></section>
+<section class="panel"><h2>Recent stock activity</h2><div class="table-wrap"><table><thead><tr><th>Date</th><th>Material</th><th>Movement</th><th>Quantity</th><th>Unit cost</th><th>Notes</th></tr></thead><tbody id="movementRows"><tr><td colspan="6" class="muted">Loading…</td></tr></tbody></table></div></section>
+</div>
+</main><footer class="footer">© 2026 Singh's Resin Art · Hyderabad | Designed By Singh's Resin Art</footer>
+<script>
+(()=>{'use strict';
+const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const $=id=>document.getElementById(id);let materials=[],movements=[];
+const money=v=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:2}).format(Number(v||0));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const msg=(t,type='')=>{$('listMessage').textContent=t;$('listMessage').className='message '+type};
+function showLogin(t='Please sign in.'){ $('loginPanel').classList.remove('hidden');$('app').style.display='none';$('signOutBtn').classList.add('hidden');$('loginMessage').textContent=t}
+function showApp(){ $('loginPanel').classList.add('hidden');$('app').style.display='block';$('signOutBtn').classList.remove('hidden')}
+async function verify(){const {data:{user},error}=await client.auth.getUser();if(error||!user){showLogin();return false}const {error:e}=await client.from('sra_materials').select('id').limit(1);if(e){await client.auth.signOut();showLogin('Your account cannot view Materials. Ask the administrator to provision access.');return false}return true}
+function state(m){const q=Number(m.current_stock||0),min=Number(m.min_stock||0);return q<=0?'Out of stock':q<=min?'Low stock':'In stock'}
+function render(){const q=$('search').value.trim().toLowerCase(),cat=$('categoryFilter').value,filter=$('stockFilter').value;
+const rows=materials.filter(m=>(!q||[m.material_name,m.supplier,m.category].join(' ').toLowerCase().includes(q))&&(cat==='all'||m.category===cat)).filter(m=>filter==='all'||(filter==='out'?Number(m.current_stock)<=0:filter==='low'?Number(m.current_stock)>0&&Number(m.current_stock)<=Number(m.min_stock):Number(m.current_stock)>Number(m.min_stock)));
+$('materialsRows').innerHTML=rows.length?rows.map(m=>`<tr><td><strong>${esc(m.material_name)}</strong>${m.notes?`<div class="hint">${esc(m.notes)}</div>`:''}</td><td>${esc(m.category)}</td><td>${Number(m.current_stock).toLocaleString('en-IN')} ${esc(m.unit)}</td><td>${Number(m.min_stock).toLocaleString('en-IN')} ${esc(m.unit)}</td><td>${money(m.unit_cost)}</td><td>${esc(m.supplier||'—')}</td><td><span class="pill ${Number(m.current_stock)<=0?'red':Number(m.current_stock)<=Number(m.min_stock)?'':'green'}">${state(m)}</span></td><td>${m.updated_at?new Date(m.updated_at).toLocaleDateString('en-IN'):'—'}</td></tr>`).join(''):'<tr><td colspan="8" class="empty">No materials found.</td></tr>';
+$('statMaterials').textContent=materials.length;$('statLow').textContent=materials.filter(m=>Number(m.current_stock)>0&&Number(m.current_stock)<=Number(m.min_stock)).length;$('statOut').textContent=materials.filter(m=>Number(m.current_stock)<=0).length;$('statValue').textContent=money(materials.reduce((s,m)=>s+Number(m.current_stock)*Number(m.unit_cost),0));
+const cats=[...new Set(materials.map(m=>m.category).filter(Boolean))].sort();const previous=$('categoryFilter').value;$('categoryFilter').innerHTML='<option value="all">All categories</option>'+cats.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');$('categoryFilter').value=cats.includes(previous)?previous:'all';
+$('movementRows').innerHTML=movements.length?movements.slice(0,50).map(x=>`<tr><td>${new Date(x.created_at).toLocaleDateString('en-IN')}</td><td>${esc(x.material_name||'—')}</td><td>${esc(x.movement_type==='in'?'Stock received':x.movement_type==='out'?'Stock used':'Stock correction')}</td><td>${Number(x.quantity).toLocaleString('en-IN')} ${esc(x.unit||'')}</td><td>${money(x.unit_cost)}</td><td>${esc(x.notes||'—')}</td></tr>`).join(''):'<tr><td colspan="6" class="empty">No stock movements recorded yet.</td></tr>';
+}
+async function load(){msg('Loading inventory…');const [a,b]=await Promise.all([client.from('sra_materials').select('*').eq('is_active',true).order('material_name'),client.from('sra_material_stock_movements').select('*,sra_materials(material_name,unit)').order('created_at',{ascending:false}).limit(50)]);if(a.error||b.error){msg((a.error||b.error).message,'error');return}materials=a.data||[];movements=(b.data||[]).map(x=>({...x,material_name:x.sra_materials?.material_name||'',unit:x.sra_materials?.unit||''}));render();msg(`${materials.length} materials loaded. Last refreshed ${new Date().toLocaleTimeString('en-IN')}.`,'success')}
+function csv(){const cols=['material_name','category','current_stock','unit','min_stock','unit_cost','supplier','notes','updated_at'];const q=v=>'"'+String(v??'').replaceAll('"','""')+'"';const data=[cols.map(q).join(','),...materials.map(m=>cols.map(k=>q(m[k])).join(','))].join('\r\n');const a=document.createElement('a'),url=URL.createObjectURL(new Blob(['\uFEFF',data],{type:'text/csv;charset=utf-8'}));a.href=url;a.download='singhs-resin-art-materials-'+new Date().toISOString().slice(0,10)+'.csv';a.click();URL.revokeObjectURL(url)}
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('loginBtn').disabled=true;try{const {error}=await client.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)throw error;if(await verify()){showApp();await load()}}catch(e){showLogin('Sign-in failed. Check your credentials and access.')}finally{$('loginBtn').disabled=false;$('password').value=''}});
+$('signOutBtn').addEventListener('click',async()=>{await client.auth.signOut();showLogin('You have signed out.')});$('refreshBtn').addEventListener('click',load);$('search').addEventListener('input',render);$('categoryFilter').addEventListener('change',render);$('stockFilter').addEventListener('change',render);$('exportBtn').addEventListener('click',csv);$('printBtn').addEventListener('click',()=>window.print());client.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'||!session)showLogin()});(async()=>{if(await verify()){showApp();await load()}})();
+})();
+</script></body></html>
