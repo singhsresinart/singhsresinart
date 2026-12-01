@@ -17,7 +17,15 @@
 </style>
 </head>
 <body class="page-form">
-<header class="topbar"><div><div class="brand">Singh's Resin Art</div><div class="subtitle">Manual order register</div></div><div class="toplinks"><a href="manual-orders.html">View orders</a><a href="materials-list.html">Materials List</a><a href="materials-form.html">Manage Materials</a><a href="business-dashboard.html">Business Dashboard</a><a href="admin-custom-orders.html">Custom enquiries</a><a href="admin-orders.html">Supplies orders</a><button id="signOutBtn" class="secondary hidden" type="button">Sign out</button></div></header>
+<header class="topbar"><div><div class="brand">Singh's Resin Art</div><div class="subtitle">Manual order register</div></div><div class="toplinks">
+    <a href="manual-orders.html">View Live Orders</a>
+        <a href="manual-order-form.html">Add New Order</a>
+        <a href="materials-list.html">View Materials List</a>
+        <a href="materials-form.html">Manage Materials</a>
+        <a href="business-dashboard.html">Business Dashboard</a>
+        <a href="admin-custom-orders.html">Order Enquiries</a>
+        <a href="admin-orders.html">Resin Supplies Orders</a>
+    <button id="signOutBtn" class="secondary hidden" type="button">Sign out</button></div></header>
 <main>
 <section id="loginPanel" class="panel login-panel"><h1>Admin login</h1><p class="muted">Sign in with your existing administrator account.</p><form id="loginForm"><div class="field"><label for="email">Email address</label><input id="email" type="email" autocomplete="username" required></div><div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required></div><button id="loginBtn" type="submit" style="width:100%">Sign in</button><div id="loginMessage" class="message" role="status"></div></form></section>
 <section id="app" class="hidden">

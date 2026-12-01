@@ -49,7 +49,16 @@ th{font-size:11px;color:var(--muted);text-transform:uppercase}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="js/supabase-config.js"></script>
 </head><body>
 <header class="topbar"><div><div class="brand">Singh's Resin Art</div><div class="subtitle">Inventory management form</div></div>
-<div class="toplinks"><a href="materials-list.html">Materials List</a><a href="materials-form.html">Manage Materials</a><a href="manual-orders.html">Manual Orders</a><a href="business-dashboard.html">Business Dashboard</a><a href="admin-custom-orders.html">Custom enquiries</a><a href="admin-orders.html">Supplies orders</a><button id="signOutBtn" class="secondary hidden" type="button">Sign out</button></div></header>
+<div class="toplinks">
+        <a href="manual-orders.html">View Live Orders</a>
+        <a href="manual-order-form.html">Add New Order</a>
+        <a href="materials-list.html">View Materials List</a>
+        <a href="materials-form.html">Manage Materials</a>
+        <a href="business-dashboard.html">Business Dashboard</a>
+        <a href="admin-custom-orders.html">Order Enquiries</a>
+        <a href="admin-orders.html">Resin Supplies Orders</a>
+    <button id="signOutBtn" class="secondary hidden" type="button">Sign out</button>
+</div></header>
 <main>
 <section id="loginPanel" class="panel login-panel"><h1>Team login</h1><p class="muted">Sign in using your authorised Singh's Resin Art account.</p>
 <form id="loginForm"><div class="field"><label for="email">Email address</label><input id="email" type="email" autocomplete="username" required></div>
