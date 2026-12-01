@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Custom Order Enquiry | Singh's Resin Art</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf6f0;--card:#fff;--ink:#2b2420;--mute:#6d6259;--wine:#7a2e3a;--gold:#a8864f;--line:#e9e0d4;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--sans)}.nav{background:#fff;border-bottom:1px solid var(--line);padding:14px max(18px,calc((100% - 900px)/2));display:flex;justify-content:space-between}.nav a{color:var(--wine);text-decoration:none;font-weight:700}.hero{text-align:center;max-width:760px;margin:38px auto 24px;padding:0 18px}.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:2px}.hero h1{font:600 clamp(34px,5vw,48px)/1.1 "Cormorant Garamond",Georgia,serif;color:var(--wine);margin:8px 0}.hero p{color:var(--mute)}main{max-width:900px;margin:auto;padding:0 18px 45px}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;margin:16px 0;box-shadow:0 7px 25px #37261908}.head{display:flex;gap:12px;margin-bottom:18px}.num{background:#f4e9df;color:var(--wine);border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font-weight:800;flex:none}.head h2{font:600 26px/1.1 "Cormorant Garamond",Georgia,serif;color:var(--wine);margin:0}.head p{font-size:13px;color:var(--mute);margin:4px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{min-width:0}.full{grid-column:1/-1}label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}input,select,textarea{width:100%;padding:11px 12px;border:1px solid #ddd1c4;border-radius:9px;background:white;color:var(--ink);font:14px var(--sans)}textarea{min-height:88px;resize:vertical}input:focus,select:focus,textarea:focus{outline:2px solid #a8864f44;border-color:var(--gold)}.item{border:1px solid var(--line);border-radius:12px;padding:16px;margin:13px 0;background:#fffdfa}.itemtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px;color:var(--wine);font-weight:800}.btn{border:0;border-radius:9px;padding:12px 17px;background:var(--wine);color:#fff;font-weight:750;cursor:pointer}.secondary{background:#f5eee5;color:var(--wine);border:1px solid #e7d8c6}.remove{background:#f8eded;color:#963943;padding:6px 10px}.hint,.fine{font-size:11px;color:#8b8077}.note{background:#fbf6ee;border-left:3px solid var(--gold);padding:12px;border-radius:7px;color:var(--mute);font-size:13px;margin-top:14px}.check{display:flex;gap:9px;align-items:flex-start;font-size:13px;color:var(--mute)}.check input{width:auto;margin-top:4px;accent-color:var(--wine)}.submitrow{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px}.success{display:none;background:#eff7ef;color:#285c35;padding:14px;border-radius:9px;margin-top:15px}.footer{text-align:center;color:#8b8077;font-size:12px;padding:20px}
+@media(max-width:620px){.grid{grid-template-columns:1fr}.card{padding:18px}.submitrow .btn{width:100%}}
+</style></head>
+<body>
+<header class="nav"><a href="index.html">Singh's Resin Art</a><a href="index.html">← Back to website</a></header>
+<section class="hero"><div class="eyebrow">MADE TO PRESERVE YOUR MEMORIES</div><h1>Let's Create Something Personal</h1><p>Tell us what you have in mind. Add multiple products in one request. Our team will review your requirements and agree on the price and timeline before confirming the order.</p></section>
+<main><form id="orderForm" novalidate>
+<div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden"><label for="website">Leave this field empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+<section class="card"><div class="head"><span class="num">1</span><div><h2>Your Details</h2><p>How can we contact you?</p></div></div><div class="grid">
+<div class="field"><label for="name">Full name *</label><input id="name" required maxlength="100" autocomplete="name"></div>
+<div class="field"><label for="mobile">WhatsApp / Mobile number *</label><input id="mobile" type="tel" required pattern="[+0-9() -]{8,20}" placeholder="+91 98765 43210" autocomplete="tel"></div>
+<div class="field"><label for="email">Email address *</label><input id="email" type="email" required autocomplete="email"></div>
+<div class="field"><label for="city">City *</label><input id="city" required autocomplete="address-level2"></div>
+<div class="field full"><label for="address">Delivery address <span class="hint">(optional at enquiry stage)</span></label><textarea id="address" autocomplete="street-address" placeholder="House / flat, street, area, PIN code"></textarea></div>
+<div class="field"><label for="contact">Preferred contact method</label><select id="contact"><option>WhatsApp</option><option>Phone call</option><option>Email</option></select></div>
+</div></section>
+<section class="card"><div class="head"><span class="num">2</span><div><h2>Products You Want Us to Make</h2><p>Add every product included in this request.</p></div></div><div id="items"></div><button class="btn secondary" type="button" id="add">+ Add another product</button><div class="note">Example: one wedding flower frame, four matching coasters and a nameplate. Each product has its own size, quantity and personalisation.</div></section>
+<section class="card"><div class="head"><span class="num">3</span><div><h2>Reference Images & Files</h2><p>Upload photos, invitation cards or design references.</p></div></div><div class="field"><label for="files">Upload files <span class="hint">(optional)</span></label><input id="files" type="file" multiple accept=".jpg,.jpeg,.png,.webp,.heic,.pdf"><div class="hint">Images and PDF files. Selected files will be shown here.</div><p id="fileNames" class="hint">No files selected.</p></div></section>
+<section class="card"><div class="head"><span class="num">4</span><div><h2>Occasion & Delivery</h2><p>Tell us when and where you need the finished pieces.</p></div></div><div class="grid">
+<div class="field"><label for="occasion">Occasion</label><select id="occasion"><option value="">Select occasion</option><option>Wedding</option><option>Anniversary</option><option>Birthday</option><option>Baby keepsake</option><option>Housewarming</option><option>Personal keepsake</option><option>Other</option></select></div>
+<div class="field"><label for="date">Preferred delivery date <span class="hint">(not guaranteed)</span></label><input id="date" type="date"></div>
+<div class="field"><label for="delivery">Delivery preference</label><select id="delivery"><option>Courier delivery</option><option>Pickup</option><option>Discuss with team</option></select></div>
+<div class="field"><label for="materials">Will you provide flowers / physical items?</label><select id="materials"><option>Not applicable</option><option>Yes, I will provide them</option><option>I need guidance</option><option>Not sure yet</option></select></div>
+<div class="field full"><label for="notes">Additional instructions</label><textarea id="notes" placeholder="Anything else our team should know?"></textarea></div>
+</div></section>
+<section class="card"><div class="head"><span class="num">5</span><div><h2>Review & Submit</h2><p>This is an enquiry, not a confirmed order.</p></div></div>
+<label class="check"><input id="ack" type="checkbox" required><span>I confirm that the information is accurate. I understand that Singh's Resin Art will review my request and contact me to agree on the quotation and estimated timeline. Production starts only after order confirmation and design approval.</span></label>
+<div class="note">Submitting this form does not confirm an order, reserve a delivery date or create a payment obligation. Our team will first discuss feasibility, price and timeline.</div>
+<div class="submitrow"><span class="fine">* Required fields. Submitting sends an enquiry only, not a confirmed order.</span><button class="btn" type="submit">Review my request</button></div><div id="success" class="success" role="status"></div>
+</section></form></main><footer class="footer">© 2026 Singh's Resin Art · Hyderabad | Designed By Singh's Resin Art</footer>
+<script>
+const root=document.getElementById('items');let count=0;const cats=['Wedding Flower Preservation','Resin Frames','Resin Clocks','Resin Jewellery','Resin Nameplates','Coasters','Keepsakes','Personalised Gifts','Other Custom Resin Art'];
+function addItem(){count++;const el=document.createElement('div');el.className='item';el.innerHTML=`<div class="itemtop"><span>Product ${count}</span>${count>1?'<button type="button" class="btn remove">Remove</button>':''}</div><div class="grid">
+<div class="field"><label>Product category *</label><select class="category" required><option value="">Choose category</option>${cats.map(c=>`<option>${c}</option>`).join('')}</select></div>
+<div class="field"><label>Product / design name</label><input class="product" maxlength="120" placeholder="e.g. Wedding flower frame"></div>
+<div class="field"><label>Size / dimensions</label><input class="size" maxlength="100" placeholder="e.g. 12 x 16 inches"></div>
+<div class="field"><label>Quantity *</label><input class="qty" type="number" min="1" max="100" value="1" required></div>
+<div class="field"><label>Preferred colours / theme</label><input class="colours" maxlength="200" placeholder="e.g. ivory, blush pink and gold"></div>
+<div class="field"><label>Personalisation</label><input class="personal" maxlength="250" placeholder="Names, dates, initials or message"></div>
+<div class="field full"><label>Design details / special instructions</label><textarea class="details" placeholder="Shape, layout, flower placement, finish or other requirements"></textarea></div></div>`;
+if(count>1)el.querySelector('.remove').addEventListener('click',()=>{el.remove();renumber()});root.appendChild(el);renumber()}
+function renumber(){[...root.children].forEach((e,i)=>e.querySelector('.itemtop span').textContent='Product '+(i+1))}
+document.getElementById('add').addEventListener('click',addItem);addItem();
+document.getElementById('files').addEventListener('change',e=>{document.getElementById('fileNames').textContent=[...e.target.files].map(f=>`${f.name} (${(f.size/1048576).toFixed(2)} MB)`).join(' · ')||'No files selected.'});
+
+const SUPABASE_URL = 'https://xmduknthpuwlmantjdwx.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_Kf-VJtrWPyjc1ujoh_3vMw_A-qXWkbo';
+const submitButton = document.querySelector('#orderForm button[type="submit"]');
+
+document.getElementById('orderForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const form = e.currentTarget;
+  if (!form.reportValidity()) return;
+
+  const cards = [...root.querySelectorAll('.item')];
+  if (!cards.length) {
+    alert('Add at least one product.');
+    return;
+  }
+
+  const filesInput = document.getElementById('files');
+  const files = [...filesInput.files];
+  const allowedTypes = ['image/jpeg','image/png','image/webp','image/heic','application/pdf'];
+  const maxFileSize = 15 * 1024 * 1024;
+  if (files.length > 5) {
+    alert('Please upload no more than 5 reference files.');
+    return;
+  }
+  for (const file of files) {
+    if (!allowedTypes.includes(file.type)) {
+      alert(`Unsupported file type: ${file.name}. Use JPG, PNG, WEBP, HEIC or PDF.`);
+      return;
+    }
+    if (file.size <= 0 || file.size > maxFileSize) {
+      alert(`Each file must be smaller than or equal to 15 MB: ${file.name}`);
+      return;
+    }
+  }
+
+  const items = cards.map(card => ({
+    category: card.querySelector('.category').value.trim(),
+    product_name: card.querySelector('.product').value.trim(),
+    dimensions: card.querySelector('.size').value.trim(),
+    quantity: Number(card.querySelector('.qty').value),
+    preferred_colours: card.querySelector('.colours').value.trim(),
+    personalisation: card.querySelector('.personal').value.trim(),
+    design_details: card.querySelector('.details').value.trim()
+  }));
+
+  const payload = {
+    customer_name: document.getElementById('name').value.trim(),
+    customer_mobile: document.getElementById('mobile').value.trim(),
+    customer_email: document.getElementById('email').value.trim(),
+    city: document.getElementById('city').value.trim(),
+    delivery_address: document.getElementById('address').value.trim(),
+    preferred_contact: document.getElementById('contact').value,
+    occasion: document.getElementById('occasion').value,
+    preferred_delivery_date: document.getElementById('date').value || null,
+    delivery_preference: document.getElementById('delivery').value,
+    materials_provided: document.getElementById('materials').value,
+    extra_notes: document.getElementById('notes').value.trim(),
+    items,
+    website: document.getElementById('website').value
+  };
+
+  const box = document.getElementById('success');
+  box.style.display = 'block';
+  box.style.background = '#fbf6ee';
+  box.style.color = '#6d6259';
+  box.textContent = 'Submitting your enquiry securely...';
+  submitButton.disabled = true;
+  submitButton.textContent = 'Submitting...';
+
+  try {
+    const body = new FormData();
+    body.append('payload', JSON.stringify(payload));
+    files.forEach(file => body.append('files', file, file.name));
+
+    const response = await fetch(`${SUPABASE_URL}/functions/v1/submit-custom-order`, {
+      method: 'POST',
+      headers: { apikey: SUPABASE_PUBLISHABLE_KEY },
+      body
+    });
+
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || !result.success) {
+      throw new Error(result.error || 'We could not submit your enquiry. Please try again.');
+    }
+
+    box.style.background = '#eff7ef';
+    box.style.color = '#285c35';
+    box.textContent = `Thank you! Your enquiry ${result.order_number} has been received. This is not a confirmed order. Our team will contact you to discuss the quotation and estimated timeline.`;
+    box.scrollIntoView({behavior:'smooth', block:'center'});
+    form.reset();
+    root.innerHTML = '';
+    count = 0;
+    addItem();
+    document.getElementById('fileNames').textContent = 'No files selected.';
+  } catch (error) {
+    box.style.background = '#f8eded';
+    box.style.color = '#963943';
+    box.textContent = error.message || 'Something went wrong. Please try again.';
+    box.scrollIntoView({behavior:'smooth', block:'center'});
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = 'Review my request';
+  }
+});
+</script></body></html>

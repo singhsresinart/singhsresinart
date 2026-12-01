@@ -8,7 +8,7 @@
   <meta name="description" content="Shop resin art supplies from Singh's Resin Art in Hyderabad. Explore materials and tools for your resin art projects.">
 
   <link rel="icon" href="favicon.png">
-  <link rel="stylesheet" href="supplies.css">
+  <link rel="stylesheet" href="css/supplies.css">
 </head>
 
 <body>
@@ -18,7 +18,37 @@
       <span>Singh's Resin Art</span>
     </a>
 
-    <a class="back-link" href="index.html">← Back to Home</a>
+    
+<div class="header-actions">
+  <button
+    type="button"
+    class="header-cart-button"
+    id="headerCartButton"
+    aria-label="Go to cart"
+  >
+    <svg
+      viewBox="0 0 24 24"
+      width="23"
+      height="23"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="9" cy="21" r="1"></circle>
+      <circle cx="20" cy="21" r="1"></circle>
+      <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+    </svg>
+
+    <span>Cart</span>
+    <span id="headerCartCount" class="header-cart-count">0</span>
+  </button>
+
+  <a class="back-link" href="index.html">← Back to Home</a>
+</div>
+
   </header>
 
   <main>
@@ -96,8 +126,8 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase-config.js"></script>
-<script src="supplies-data.js"></script>
-<script src="supplies.js"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/supplies-data.js"></script>
+<script src="js/supplies.js"></script>
 </body>
 </html>

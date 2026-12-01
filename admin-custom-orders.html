@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Custom Order Management | Singh's Resin Art</title>
+<style>
+:root{--wine:#782b3b;--wine-dark:#57202c;--cream:#faf7f3;--border:#e8e0d9;--text:#302725;--muted:#766b66;--green:#207348;--red:#a72e38;--gold:#a98b54}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--text);font-family:Arial,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:7px;padding:10px 14px;background:var(--wine);color:#fff}button:hover{background:var(--wine-dark)}button:disabled{opacity:.55;cursor:wait}
+input,select,textarea{width:100%;padding:10px 11px;border:1px solid var(--border);border-radius:7px;background:#fff;color:var(--text)}textarea{min-height:88px;resize:vertical}
+label{display:block;font-size:13px;font-weight:700;margin:0 0 6px}.topbar{background:#fff;border-bottom:1px solid var(--border);padding:17px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-size:21px;font-weight:700;color:var(--wine)}.subtitle{font-size:13px;color:var(--muted);margin-top:4px}
+main{width:min(1400px,100%);margin:auto;padding:24px 18px 55px}.panel,.stat{background:#fff;border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:18px}
+.login-panel{max-width:430px;margin:70px auto}.hidden{display:none!important}h1{font-size:25px;margin:0 0 7px}h2{font-size:18px;margin:0 0 15px}h3{font-size:15px;margin:20px 0 10px}.muted,.hint{color:var(--muted)}.hint{font-size:12px}.field{margin:13px 0}.message{font-size:13px;margin-top:12px;white-space:pre-wrap}.error{color:var(--red)}.success{color:var(--green)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:18px}.stat{padding:16px;margin:0}.stat-label{font-size:12px;color:var(--muted)}.stat-value{font-size:25px;font-weight:700;margin-top:7px;overflow-wrap:anywhere}
+.toolbar{display:grid;grid-template-columns:minmax(220px,1.5fr) repeat(2,minmax(150px,1fr)) auto;gap:10px;margin-bottom:15px}.toolbar-actions{display:flex;gap:8px}.secondary{background:#eee8e3;color:var(--text)}.secondary:hover{background:#e1d8d0}.danger{background:#a72e38}.danger:hover{background:#84232c}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:12px 9px;border-bottom:1px solid var(--border);white-space:nowrap}th{font-size:11px;color:var(--muted);text-transform:uppercase}tbody tr:hover{background:#fcfaf8}
+.pill{display:inline-block;padding:5px 9px;border-radius:20px;background:#f4ead6;color:#77531a;font-size:11px;text-transform:capitalize}.pill.green{background:#dff4e8;color:#17633e}.pill.red{background:#fde5e5;color:#982b34}.pill.gray{background:#f0ece8;color:#645851}
+.detail-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.detail{min-width:0}.detail strong{font-size:12px;color:var(--muted)}.detail div{margin-top:5px;overflow-wrap:anywhere;line-height:1.45;font-size:14px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}.subpanel{border:1px solid var(--border);border-radius:9px;padding:15px;margin-top:14px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.file-link{display:inline-block;margin:4px 8px 4px 0;color:var(--wine);text-decoration:underline;cursor:pointer}.item-card{padding:12px;border:1px solid var(--border);border-radius:8px;margin:8px 0}.item-title{font-weight:700;margin-bottom:6px}.empty{padding:20px;text-align:center;color:var(--muted)}
+@media(max-width:950px){.stats{grid-template-columns:repeat(3,1fr)}.toolbar{grid-template-columns:1fr 1fr}.toolbar input{grid-column:span 2}.detail-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.topbar{padding:14px}.brand{font-size:18px}main{padding:15px 10px}.panel{padding:15px}.stats,.toolbar,.detail-grid,.two-col,.form-grid{grid-template-columns:1fr}.toolbar input{grid-column:auto}.toolbar-actions{display:grid;grid-template-columns:1fr 1fr}}
+
+.admin-footer{
+  border-top:1px solid var(--border);
+  background:#fff;
+  color:var(--muted);
+  text-align:center;
+  padding:18px 14px;
+  font-size:12px;
+  line-height:1.5;
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div><div class="brand">Singh's Resin Art</div><div class="subtitle">Custom order management</div></div>
+  <div class="actions" style="margin:0"><a href="admin-orders.html" style="color:var(--wine);font-size:13px;margin-right:10px">Supplies orders</a><button id="signOutBtn" class="secondary hidden">Sign out</button></div>
+</header>
+<main>
+<section id="loginPanel" class="panel login-panel">
+  <h1>Admin login</h1><p class="muted">Sign in with your existing authorized administrator account.</p>
+  <form id="loginForm">
+    <div class="field"><label for="email">Email address</label><input id="email" type="email" autocomplete="username" required maxlength="254"></div>
+    <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required></div>
+    <button id="loginBtn" type="submit" style="width:100%">Sign in</button><div id="loginMessage" class="message" role="status"></div>
+  </form>
+</section>
+
+<section id="dashboard" class="hidden">
+  <div class="panel"><h1>Custom enquiries</h1><p class="muted">Review requests, prepare quotations, manage mockup versions and track production. A submitted enquiry is not automatically a confirmed order.</p></div>
+  <div class="stats">
+    <div class="stat"><div class="stat-label">Total enquiries</div><div id="statTotal" class="stat-value">—</div></div>
+    <div class="stat"><div class="stat-label">New / review</div><div id="statReview" class="stat-value">—</div></div>
+    <div class="stat"><div class="stat-label">Awaiting approval</div><div id="statApproval" class="stat-value">—</div></div>
+    <div class="stat"><div class="stat-label">In production</div><div id="statProduction" class="stat-value">—</div></div>
+    <div class="stat"><div class="stat-label">Ready to dispatch</div><div id="statReady" class="stat-value">—</div></div>
+  </div>
+  <section class="panel">
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Search enquiry, customer, mobile or email">
+      <select id="statusFilter"><option value="">All statuses</option><option value="new">New</option><option value="under_review">Under review</option><option value="order_confirmed">Order confirmed</option><option value="awaiting_approval">Awaiting approval</option><option value="revision_required">Revision required</option><option value="in_progress">In progress</option><option value="finishing">Finishing</option><option value="ready_to_dispatch">Ready to dispatch</option><option value="delivered">Delivered</option><option value="rejected">Rejected</option><option value="cancelled">Cancelled</option></select>
+      <select id="paymentFilter"><option value="">All payment statuses</option><option value="not_applicable">Not applicable</option><option value="advance_pending">Advance pending</option><option value="partially_paid">Partially paid</option><option value="paid">Paid</option><option value="refunded">Refunded</option></select>
+      <div class="toolbar-actions"><button id="refreshBtn" type="button">Refresh</button><button id="exportBtn" type="button" class="secondary">Export CSV</button></div>
+    </div>
+    <div id="listMessage" class="message" role="status"></div>
+    <div class="table-wrap"><table><thead><tr><th>Enquiry</th><th>Date</th><th>Customer</th><th>Mobile</th><th>Products</th><th>Quote</th><th>Status</th><th></th></tr></thead><tbody id="ordersBody"></tbody></table></div>
+  </section>
+
+  <section id="detailPanel" class="panel hidden">
+    <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap"><div><h2 id="detailTitle">Enquiry details</h2><div id="detailSubtitle" class="muted"></div></div><button id="closeDetail" class="secondary" type="button">Close details</button></div>
+    <div id="customerDetails" class="detail-grid" style="margin-top:18px"></div>
+    <h3>Requested products</h3><div id="productDetails"></div>
+    <h3>Customer reference files</h3><div id="referenceFiles" class="muted">Loading files…</div>
+
+    <div class="two-col">
+      <div class="subpanel">
+        <h3 style="margin-top:0">Quotation</h3>
+        <div id="quoteHistory" class="muted">No quotations yet.</div>
+        <form id="quoteForm">
+          <div class="form-grid">
+            <div><label for="quoteTotal">Total amount (₹) *</label><input id="quoteTotal" type="number" min="0" step="0.01" required></div>
+            <div><label for="quoteAdvance">Advance amount (₹)</label><input id="quoteAdvance" type="number" min="0" step="0.01"></div>
+            <div><label for="quoteDelivery">Estimated delivery date</label><input id="quoteDelivery" type="date"></div>
+            <div><label for="quoteValidity">Quote valid until</label><input id="quoteValidity" type="date"></div>
+          </div>
+          <div class="field"><label for="quoteNotes">Quotation notes / scope</label><textarea id="quoteNotes" placeholder="What's included, exclusions, delivery or care notes…"></textarea></div>
+          <button id="saveQuoteBtn" type="submit">Save quotation draft</button>
+          <p class="hint">Saving creates a draft only. Use the Send quotation button beside a saved draft to email it to the customer. Sending does not confirm the order.</p>
+        </form>
+      </div>
+      <div class="subpanel">
+        <h3 style="margin-top:0">Mockup versions</h3>
+        <div id="mockupHistory" class="muted">No mockups uploaded yet.</div>
+        <form id="mockupForm">
+          <div class="field"><label for="mockupFile">Upload mockup (PDF or image) *</label><input id="mockupFile" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp" required></div>
+          <div class="field"><label for="mockupNote">Team note</label><textarea id="mockupNote" placeholder="Describe this version or changes made…"></textarea></div>
+          <button id="uploadMockupBtn" type="submit">Upload new version</button>
+          <p class="hint">Each upload creates a new version. Earlier versions are retained. Send the latest version to the customer for approval after confirming the order.</p>
+        </form>
+      </div>
+    </div>
+
+    <div class="subpanel">
+      <h3 style="margin-top:0">Status and payment tracking</h3>
+      <div class="form-grid">
+        <div><label for="statusSelect">Order status</label><select id="statusSelect"><option value="new">New</option><option value="under_review">Under review</option><option value="order_confirmed">Order confirmed</option><option value="awaiting_approval">Awaiting approval</option><option value="rejected">Rejected</option><option value="revision_required">Revision required</option><option value="in_progress">In progress</option><option value="finishing">Finishing</option><option value="ready_to_dispatch">Ready to dispatch</option><option value="delivered">Delivered</option><option value="cancelled">Cancelled</option></select></div>
+        <div><label for="paymentSelect">Payment status</label><select id="paymentSelect"><option value="not_applicable">Not applicable</option><option value="advance_pending">Advance pending</option><option value="partially_paid">Partially paid</option><option value="paid">Paid</option><option value="refunded">Refunded</option></select></div>
+      </div>
+      <div class="field"><label for="statusNote">Update note (required when changing status)</label><input id="statusNote" maxlength="500" placeholder="e.g. Customer agreed to quotation over WhatsApp"></div>
+      <button id="saveStatusBtn" type="button">Save status and payment</button>
+      <p class="hint">Only update to Order confirmed after the customer agrees to the quotation. Customer approval links and automatic approval recording will be implemented in a later phase.</p>
+      <div id="detailMessage" class="message" role="status"></div>
+    </div>
+
+    <div class="subpanel"><h3 style="margin-top:0">Order activity</h3><div id="historyList" class="muted">No history yet.</div></div>
+  </section>
+</section>
+</main>
+<footer class="admin-footer">© 2026 Singh's Resin Art · Hyderabad | Designed By Singh's Resin Art</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-config.js"></script>
+<script>
+(() => {
+"use strict";
+const client = window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const $ = id => document.getElementById(id);
+const statuses = ["new","under_review","order_confirmed","awaiting_approval","rejected","revision_required","in_progress","finishing","ready_to_dispatch","delivered","cancelled"];
+let currentUser=null, orders=[], selected=null, busy=false;
+
+function message(id,text,type=""){const el=$(id);el.textContent=text;el.className="message "+type;}
+function showLogin(text=""){ $("loginPanel").classList.remove("hidden");$("dashboard").classList.add("hidden");$("signOutBtn").classList.add("hidden");message("loginMessage",text,text?"error":"");}
+function showDashboard(){ $("loginPanel").classList.add("hidden");$("dashboard").classList.remove("hidden");$("signOutBtn").classList.remove("hidden");}
+function money(v){return new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR"}).format(Number(v||0));}
+function date(v){if(!v)return "—";const d=new Date(v);return Number.isNaN(d.getTime())?"—":d.toLocaleString("en-IN",{timeZone:"Asia/Kolkata"});}
+function dateOnly(v){if(!v)return "—";return new Date(v+"T00:00:00").toLocaleDateString("en-IN",{timeZone:"Asia/Kolkata"});}
+function safeStatus(v){return String(v||"unknown").replaceAll("_"," ");}
+function addCell(row,text){const td=document.createElement("td");td.textContent=String(text??"");row.appendChild(td);return td;}
+function addDetail(parent,label,value){const wrap=document.createElement("div");wrap.className="detail";const strong=document.createElement("strong");strong.textContent=label;const val=document.createElement("div");val.textContent=String(value??"—");wrap.append(strong,val);parent.appendChild(wrap);}
+function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;}
+
+async function verifyAdmin(){
+ const {data:{user},error}=await client.auth.getUser();
+ if(error||!user){currentUser=null;showLogin("Please sign in to continue.");return false;}
+ const {error:checkError}=await client.from("sra_custom_orders").select("id").limit(1);
+ if(checkError){console.error("Custom-order admin check failed:",checkError);await client.auth.signOut();currentUser=null;showLogin("This account cannot access custom orders. Check that it is included in the existing admin allowlist.");return false;}
+ currentUser=user;return true;
+}
+async function loadOrders(){
+ if(busy)return;busy=true;$("refreshBtn").disabled=true;message("listMessage","Loading custom enquiries…");
+ try{
+  const {data,error}=await client.from("sra_custom_orders").select("id,order_number,customer_name,customer_mobile,customer_email,city,delivery_address,preferred_contact,occasion,preferred_delivery_date,delivery_preference,source_items,extra_notes,status,payment_status,quoted_total,advance_amount,estimated_delivery_date,confirmed_at,created_at,updated_at").order("created_at",{ascending:false}).limit(500);
+  if(error)throw error;orders=data||[];renderList();stats();message("listMessage",`Loaded ${orders.length} enquiry(s).`,"success");
+ }catch(e){console.error(e);message("listMessage","Could not load enquiries. Verify admin access and RLS policies.","error");}
+ finally{busy=false;$("refreshBtn").disabled=false;}
+}
+function stats(){
+ $("statTotal").textContent=orders.length;
+ $("statReview").textContent=orders.filter(o=>["new","under_review"].includes(o.status)).length;
+ $("statApproval").textContent=orders.filter(o=>o.status==="awaiting_approval").length;
+ $("statProduction").textContent=orders.filter(o=>["in_progress","finishing"].includes(o.status)).length;
+ $("statReady").textContent=orders.filter(o=>o.status==="ready_to_dispatch").length;
+}
+function filtered(){
+ const q=$("search").value.trim().toLowerCase(),s=$("statusFilter").value,p=$("paymentFilter").value;
+ return orders.filter(o=>(!q||[o.order_number,o.customer_name,o.customer_mobile,o.customer_email,o.city].join(" ").toLowerCase().includes(q))&&(!s||o.status===s)&&(!p||o.payment_status===p));
+}
+function renderList(){
+ const body=$("ordersBody");body.replaceChildren();const rows=filtered();
+ if(!rows.length){const tr=el("tr");const td=addCell(tr,"No matching custom enquiries.");td.colSpan=8;body.appendChild(tr);return;}
+ rows.forEach(o=>{
+  const tr=el("tr");addCell(tr,o.order_number);addCell(tr,date(o.created_at));addCell(tr,o.customer_name);addCell(tr,o.customer_mobile);
+  addCell(tr,ordersItemCount(o.id));addCell(tr,o.quoted_total==null?"Not quoted":money(o.quoted_total));
+  const st=addCell(tr,"");st.appendChild(el("span","pill "+(["delivered","ready_to_dispatch","in_progress","finishing"].includes(o.status)?"green":["rejected","cancelled"].includes(o.status)?"red":"") ,safeStatus(o.status)));
+  const action=addCell(tr,"");const b=el("button","", "View");b.type="button";b.addEventListener("click",()=>openOrder(o));action.appendChild(b);body.appendChild(tr);
+ });
+}
+function ordersItemCount(id){return itemCounts.get(id)??"—";}
+let itemCounts=new Map();
+async function refreshItemCounts(){
+ const {data,error}=await client.from("sra_custom_order_items").select("order_id");
+ if(error){console.warn("Could not load item counts",error);return;}
+ itemCounts=new Map();(data||[]).forEach(r=>itemCounts.set(r.order_id,(itemCounts.get(r.order_id)||0)+1));renderList();
+}
+async function openOrder(order){
+ selected=order;$("detailPanel").classList.remove("hidden");$("detailTitle").textContent=order.order_number;$("detailSubtitle").textContent=`Created ${date(order.created_at)} · Updated ${date(order.updated_at)}`;
+ $("customerDetails").replaceChildren();
+ [["Customer",order.customer_name],["Mobile",order.customer_mobile],["Email",order.customer_email],["City",order.city],["Address",order.delivery_address],["Preferred contact",order.preferred_contact],["Occasion",order.occasion],["Preferred delivery date",dateOnly(order.preferred_delivery_date)],["Delivery preference",order.delivery_preference],["Materials / items provided",order.source_items],["Additional instructions",order.extra_notes],["Current quotation",order.quoted_total==null?"Not quoted":money(order.quoted_total)],["Advance amount",order.advance_amount==null?"—":money(order.advance_amount)],["Estimated delivery",dateOnly(order.estimated_delivery_date)]].forEach(([k,v])=>addDetail($("customerDetails"),k,v));
+ $("statusSelect").value=order.status;$("paymentSelect").value=order.payment_status;$("statusNote").value="";
+ $("productDetails").textContent="Loading product requirements…";$("referenceFiles").textContent="Loading files…";$("quoteHistory").textContent="Loading quotations…";$("mockupHistory").textContent="Loading mockups…";$("historyList").textContent="Loading activity…";message("detailMessage","");
+ $("detailPanel").scrollIntoView({behavior:"smooth",block:"start"});
+ await Promise.all([loadItems(order.id),loadFiles(order.id),loadQuotes(order.id),loadMockups(order.id),loadHistory(order.id)]);
+}
+async function loadItems(id){
+ const {data,error}=await client.from("sra_custom_order_items").select("item_number,category,product_name,dimensions,quantity,preferred_colours,personalisation,design_details").eq("order_id",id).order("item_number");
+ const box=$("productDetails");box.replaceChildren();if(error){box.textContent="Unable to load product details.";return;}
+ (data||[]).forEach(i=>{const card=el("div","item-card");card.appendChild(el("div","item-title",`Product ${i.item_number}: ${i.category}${i.product_name?" · "+i.product_name:""}`));card.appendChild(el("div","muted",`Size: ${i.dimensions||"Not specified"} · Quantity: ${i.quantity}`));card.appendChild(el("div","muted",`Colours/theme: ${i.preferred_colours||"—"} · Personalisation: ${i.personalisation||"—"}`));if(i.design_details)card.appendChild(el("p","",i.design_details));box.appendChild(card);});
+ if(!data?.length)box.textContent="No product lines found.";
+}
+async function loadFiles(id){
+ const {data,error}=await client.from("sra_custom_order_files").select("id,storage_path,original_filename,mime_type,size_bytes,file_kind,uploaded_at").eq("order_id",id).order("uploaded_at");
+ const box=$("referenceFiles");box.replaceChildren();if(error){box.textContent="Unable to load reference files.";return;}if(!data?.length){box.textContent="No reference files uploaded.";return;}
+ for(const f of data){const {data:link,error:linkError}=await client.storage.from("sra-custom-order-files").createSignedUrl(f.storage_path,300);if(linkError){box.appendChild(el("div","muted",`${f.original_filename} · signed link unavailable`));continue;}const a=el("a","file-link",`${f.original_filename} (${(f.size_bytes/1048576).toFixed(2)} MB)`);a.href=link.signedUrl;a.target="_blank";a.rel="noopener";box.appendChild(a);}
+}
+async function loadQuotes(id){
+ const {data,error}=await client.from("sra_custom_order_quotations").select("id,version,total_amount,advance_amount,estimated_delivery_date,validity_date,notes,status,created_at").eq("order_id",id).order("version",{ascending:false});
+ const box=$("quoteHistory");box.replaceChildren();if(error){box.textContent="Unable to load quotations.";return;}if(!data?.length){box.textContent="No quotations saved yet.";return;}
+ data.forEach(q=>{
+  const card=el("div","item-card");
+  card.appendChild(el("div","item-title",`Quote v${q.version} · ${money(q.total_amount)} · ${q.status}`));
+  card.appendChild(el("div","muted",`Advance: ${q.advance_amount==null?"Not set":money(q.advance_amount)} · Delivery: ${dateOnly(q.estimated_delivery_date)} · Valid until: ${dateOnly(q.validity_date)}`));
+  if(q.notes)card.appendChild(el("p","",q.notes));
+  if(q.status==="draft"){
+   const actions=el("div","actions");
+   const send=el("button","","Send quotation");send.type="button";
+   send.addEventListener("click",()=>sendQuotation(q.id,q.version,send));
+   actions.appendChild(send);card.appendChild(actions);
+   card.appendChild(el("div","hint","Sending emails this quotation to the customer with a secure, expiring response link."));
+  } else if(q.status==="sent"){
+   card.appendChild(el("div","hint","Sent to customer. Waiting for their response."));
+  } else if(q.status==="accepted"||q.status==="declined"){
+   card.appendChild(el("div","hint",`Customer ${q.status} this quotation.`));
+  }
+  box.appendChild(card);
+ });
+}
+async function sendQuotation(quotationId,version,button){
+ if(!selected)return;
+ if(!confirm(`Send quotation v${version} for ${selected.order_number} to ${selected.customer_email}?`))return;
+ button.disabled=true;message("detailMessage",`Sending quotation v${version}…`);
+ try{
+  const {data,error}=await client.functions.invoke("send-custom-quotation",{body:{order_id:selected.id,quotation_id:quotationId}});
+  if(error)throw error;
+  if(!data?.success)throw new Error(data?.error||"The quotation could not be sent.");
+  message("detailMessage",`Quotation v${version} sent successfully to ${selected.customer_email}. The customer can accept or decline using the secure link in the email.`,"success");
+  await loadQuotes(selected.id);
+ }catch(err){
+  console.error("Send quotation failed:",err);
+  message("detailMessage",err.message||"Could not send the quotation. Check the Edge Function logs.","error");
+  button.disabled=false;
+ }
+}
+async function loadMockups(id){
+ const {data,error}=await client.from("sra_custom_order_mockups").select("id,version,storage_path,original_filename,team_note,created_at").eq("order_id",id).order("version",{ascending:false});
+ const box=$("mockupHistory");box.replaceChildren();if(error){box.textContent="Unable to load mockup versions.";return;}if(!data?.length){box.textContent="No mockups uploaded yet.";return;}
+ const {data:approvals, error:approvalError}=await client.from("sra_custom_order_approvals").select("mockup_id,decision,customer_comment,decided_at").eq("order_id",id).order("decided_at",{ascending:false});
+ if(approvalError)console.warn("Could not load approval history",approvalError);
+ for(let i=0;i<data.length;i++){const m=data[i],card=el("div","item-card");card.appendChild(el("div","item-title",`Mockup v${m.version} · ${m.original_filename}`));card.appendChild(el("div","muted",date(m.created_at)));if(m.team_note)card.appendChild(el("p","",m.team_note));const {data:link,error:linkError}=await client.storage.from("sra-custom-order-files").createSignedUrl(m.storage_path,300);if(!linkError){const a=el("a","file-link","Open mockup");a.href=link.signedUrl;a.target="_blank";a.rel="noopener";card.appendChild(a);}
+  const decisions=(approvals||[]).filter(a=>a.mockup_id===m.id);decisions.forEach(a=>{const line=el("div","hint",`Customer ${a.decision} · ${date(a.decided_at)}`);card.appendChild(line);if(a.customer_comment)card.appendChild(el("p","",`Customer comment: ${a.customer_comment}`));});
+  if(i===0){const send=document.createElement("button");send.type="button";send.textContent="Send for Customer Approval";send.style.marginTop="10px";send.disabled=!(selected&&["order_confirmed","revision_required"].includes(selected.status));send.title=send.disabled?"Confirm the order first, or wait for a revision request.":"Send this latest mockup to the customer";send.addEventListener("click",()=>sendMockupApproval(m,send));card.appendChild(send);if(send.disabled)card.appendChild(el("div","hint","Order must be confirmed, or marked Revision required, before sending a mockup."));}
+  box.appendChild(card);
+ }
+}
+async function sendMockupApproval(mockup,button){
+ if(!selected||button.disabled)return;
+ if(!confirm(`Send mockup v${mockup.version} to ${selected.customer_email} for approval? The order will move to Awaiting approval.`))return;
+ button.disabled=true;message("detailMessage","Sending the mockup approval email…");
+ try{const {data,error}=await client.functions.invoke("send-custom-mockup-approval",{body:{order_id:selected.id,mockup_id:mockup.id}});if(error)throw error;if(!data?.success)throw new Error(data?.error||"Could not send the approval email.");message("detailMessage",`Mockup v${data.mockup_version} sent to ${data.customer_email}. Order status is now Awaiting approval.` ,"success");await loadOrders();selected=orders.find(o=>o.id===selected.id)||selected;await openOrder(selected);
+ }catch(err){console.error("Mockup approval send failed",err);message("detailMessage",err.message||"Could not send approval email. Check Edge Function logs.","error");button.disabled=false;}
+}
+async function loadHistory(id){
+ const {data,error}=await client.from("sra_custom_order_history").select("from_status,to_status,note,actor_type,created_at").eq("order_id",id).order("created_at",{ascending:false});
+ const box=$("historyList");box.replaceChildren();if(error){box.textContent="Unable to load activity.";return;}if(!data?.length){box.textContent="No status changes recorded yet.";return;}
+ data.forEach(h=>{const row=el("div","item-card");row.appendChild(el("div","item-title",`${h.from_status?safeStatus(h.from_status)+" → ":""}${safeStatus(h.to_status)}`));row.appendChild(el("div","muted",`${date(h.created_at)} · ${h.actor_type}`));if(h.note)row.appendChild(el("p","",h.note));box.appendChild(row);});
+}
+async function saveQuote(e){
+ e.preventDefault();if(!selected)return;
+ const total=Number($("quoteTotal").value),advance=$("quoteAdvance").value===""?null:Number($("quoteAdvance").value);
+ if(!Number.isFinite(total)||total<0){message("detailMessage","Enter a valid quotation amount.","error");return;}
+ if(advance!==null&&(!Number.isFinite(advance)||advance<0||advance>total)){message("detailMessage","Advance must be between ₹0 and the total amount.","error");return;}
+ $("saveQuoteBtn").disabled=true;message("detailMessage","Saving quotation draft…");
+ try{
+  const {data:existing,error:readError}=await client.from("sra_custom_order_quotations").select("version").eq("order_id",selected.id).order("version",{ascending:false}).limit(1);
+  if(readError)throw readError;const version=(existing?.[0]?.version||0)+1;
+  const quote={order_id:selected.id,version,total_amount:total,advance_amount:advance,estimated_delivery_date:$("quoteDelivery").value||null,validity_date:$("quoteValidity").value||null,notes:$("quoteNotes").value.trim()||null,status:"draft",created_by:currentUser.id};
+  const {error}=await client.from("sra_custom_order_quotations").insert(quote);if(error)throw error;
+  const {error:updateError}=await client.from("sra_custom_orders").update({quoted_total:total,advance_amount:advance,estimated_delivery_date:quote.estimated_delivery_date}).eq("id",selected.id);
+  if(updateError)throw updateError;
+  message("detailMessage",`Quotation draft v${version} saved. It has not been sent to the customer.`,"success");
+  $("quoteForm").reset();await loadQuotes(selected.id);await loadOrders();selected=orders.find(o=>o.id===selected.id)||selected;
+ }catch(err){console.error(err);message("detailMessage",err.message||"Could not save quotation draft.","error");}
+ finally{$("saveQuoteBtn").disabled=false;}
+}
+async function uploadMockup(e){
+ e.preventDefault();if(!selected)return;const file=$("mockupFile").files[0];if(!file)return;
+ const allowed=["application/pdf","image/jpeg","image/png","image/webp"];if(!allowed.includes(file.type)){message("detailMessage","Use a PDF, JPG, PNG or WEBP mockup.","error");return;}if(file.size>15*1024*1024){message("detailMessage","Mockup must be 15 MB or smaller.","error");return;}
+ $("uploadMockupBtn").disabled=true;message("detailMessage","Uploading new mockup version…");
+ let uploadedPath=null;
+ try{
+  const {data:existing,error:readError}=await client.from("sra_custom_order_mockups").select("version").eq("order_id",selected.id).order("version",{ascending:false}).limit(1);if(readError)throw readError;
+  const version=(existing?.[0]?.version||0)+1;const safe=file.name.split(/[\\/]/).pop().replace(/[^\w.-]+/g,"_").slice(0,100)||"mockup";
+  uploadedPath=`${selected.id}/mockups/v${version}-${crypto.randomUUID()}-${safe}`;
+  const {error:uploadError}=await client.storage.from("sra-custom-order-files").upload(uploadedPath,file,{contentType:file.type,upsert:false});if(uploadError)throw uploadError;
+  const {error:insertError}=await client.from("sra_custom_order_mockups").insert({order_id:selected.id,version,storage_path:uploadedPath,original_filename:file.name,team_note:$("mockupNote").value.trim()||null,uploaded_by:currentUser.id});if(insertError)throw insertError;
+  message("detailMessage",`Mockup version ${version} uploaded. No customer approval request has been sent.`,"success");$("mockupForm").reset();await loadMockups(selected.id);
+ }catch(err){console.error(err);if(uploadedPath){const {error:cleanupError}=await client.storage.from("sra-custom-order-files").remove([uploadedPath]);if(cleanupError)console.error("Mockup cleanup failed",cleanupError);}message("detailMessage",err.message||"Could not upload mockup.","error");}
+ finally{$("uploadMockupBtn").disabled=false;}
+}
+async function saveStatus(){
+ if(!selected)return;const newStatus=$("statusSelect").value,newPayment=$("paymentSelect").value,note=$("statusNote").value.trim();
+ const statusChanged=newStatus!==selected.status,paymentChanged=newPayment!==selected.payment_status;
+ if(!statusChanged&&!paymentChanged){message("detailMessage","No changes to save.");return;}
+ if(statusChanged&&!note){message("detailMessage","Add a note explaining the status change.","error");return;}
+ if(statusChanged&&!confirm(`Change ${selected.order_number} from ${safeStatus(selected.status)} to ${safeStatus(newStatus)}?`))return;
+ $("saveStatusBtn").disabled=true;message("detailMessage","Saving changes…");
+ try{
+  if(statusChanged&&newStatus==="in_progress"){
+   const {data:latest}=await client.from("sra_custom_order_mockups").select("id").eq("order_id",selected.id).order("version",{ascending:false}).limit(1);
+   if(!latest?.length){message("detailMessage","Upload a mockup and obtain customer approval before starting production.","error");return;}
+   const {data:approved}=await client.from("sra_custom_order_approvals").select("id").eq("order_id",selected.id).eq("mockup_id",latest[0].id).eq("decision","approved").limit(1);
+   if(!approved?.length){message("detailMessage","The latest mockup must be approved by the customer before production can start.","error");return;}
+  }
+  const patch={payment_status:newPayment};if(statusChanged){patch.status=newStatus;if(newStatus==="order_confirmed"&&!selected.confirmed_at)patch.confirmed_at=new Date().toISOString();}
+  const {error}=await client.from("sra_custom_orders").update(patch).eq("id",selected.id);if(error)throw error;
+  if(statusChanged){const {error:historyError}=await client.from("sra_custom_order_history").insert({order_id:selected.id,from_status:selected.status,to_status:newStatus,note,actor_type:"admin",actor_user_id:currentUser.id});if(historyError)throw historyError;}
+  message("detailMessage","Order details updated.","success");await loadOrders();const refreshed=orders.find(o=>o.id===selected.id);if(refreshed)await openOrder(refreshed);
+ }catch(err){console.error(err);message("detailMessage",err.message||"Could not save changes.","error");}
+ finally{$("saveStatusBtn").disabled=false;}
+}
+function csvExport(){
+ const cols=[["Enquiry","order_number"],["Created","created_at"],["Customer","customer_name"],["Mobile","customer_mobile"],["Email","customer_email"],["City","city"],["Occasion","occasion"],["Status","status"],["Payment","payment_status"],["Quote","quoted_total"],["Advance","advance_amount"],["Estimated delivery","estimated_delivery_date"]];
+ const cell=v=>{let s=String(v??"");if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"';};
+ const csv=[cols.map(c=>cell(c[0])).join(","),...filtered().map(o=>cols.map(([,k])=>cell(o[k])).join(","))].join("\r\n");
+ const url=URL.createObjectURL(new Blob(["\uFEFF",csv],{type:"text/csv;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download=`sra-custom-enquiries-${new Date().toISOString().slice(0,10)}.csv`;a.click();URL.revokeObjectURL(url);
+}
+
+$("loginForm").addEventListener("submit",async e=>{e.preventDefault();$("loginBtn").disabled=true;message("loginMessage","Signing in…");try{const {error}=await client.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error)throw error;if(!(await verifyAdmin()))return;showDashboard();await loadOrders();await refreshItemCounts();}catch(err){console.error(err);showLogin("Sign-in failed. Check your credentials and admin access.");}finally{$("loginBtn").disabled=false;$("password").value="";}});
+$("signOutBtn").addEventListener("click",async()=>{await client.auth.signOut();orders=[];selected=null;showLogin("You have signed out.");});
+$("refreshBtn").addEventListener("click",async()=>{if(await verifyAdmin()){await loadOrders();await refreshItemCounts();}});
+$("search").addEventListener("input",renderList);$("statusFilter").addEventListener("change",renderList);$("paymentFilter").addEventListener("change",renderList);
+$("closeDetail").addEventListener("click",()=>{$("detailPanel").classList.add("hidden");selected=null;});
+$("quoteForm").addEventListener("submit",saveQuote);$("mockupForm").addEventListener("submit",uploadMockup);$("saveStatusBtn").addEventListener("click",saveStatus);$("exportBtn").addEventListener("click",csvExport);
+client.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT"||!session){currentUser=null;showLogin();}});
+(async()=>{if(await verifyAdmin()){showDashboard();await loadOrders();await refreshItemCounts();}})();
+})();
+</script>
+</body>
+</html>

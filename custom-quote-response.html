@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<title>Quotation Response | Singh's Resin Art</title>
+<style>
+:root{--wine:#782b3b;--wine-dark:#57202c;--cream:#faf7f3;--border:#e8e0d9;--text:#302725;--muted:#766b66;--green:#207348;--red:#a72e38}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--text);font-family:Arial,sans-serif;min-height:100vh;display:grid;place-items:center;padding:20px}
+.card{width:min(620px,100%);background:#fff;border:1px solid var(--border);border-radius:14px;padding:30px;box-shadow:0 8px 30px #3027250d}
+.brand{font-size:23px;font-weight:700;color:var(--wine)}h1{font-size:24px;margin:22px 0 8px}p{line-height:1.6;color:var(--muted)}label{display:block;font-weight:700;font-size:13px;margin:18px 0 7px}
+textarea{width:100%;min-height:110px;padding:12px;border:1px solid var(--border);border-radius:8px;font:inherit;resize:vertical}
+button{border:0;border-radius:7px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;background:var(--wine);color:#fff}
+button:hover{background:var(--wine-dark)}button:disabled{opacity:.55;cursor:wait}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.secondary{background:#eee8e3;color:var(--text)}
+.message{margin-top:16px;padding:13px;border-radius:8px;display:none;white-space:pre-wrap}.message.success{display:block;background:#eaf6ef;color:var(--green)}.message.error{display:block;background:#fbeeee;color:var(--red)}
+.small{font-size:12px}.hidden{display:none!important}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="brand">Singh's Resin Art</div>
+  <h1 id="heading">Quotation response</h1>
+  <p id="intro">Please confirm whether you accept or decline the quotation sent to you by our team.</p>
+  <div id="decisionPanel">
+    <label for="comment">Comment (optional)</label>
+    <textarea id="comment" maxlength="2000" placeholder="Add a note or explain any changes you would like to discuss…"></textarea>
+    <div class="actions">
+      <button id="confirmBtn" type="button">Confirm response</button>
+      <button id="changeBtn" class="secondary" type="button">Change my choice</button>
+    </div>
+  </div>
+  <div id="message" class="message" role="status"></div>
+  <p class="small">This response records your decision on the quotation only. It does not itself confirm the order or start production. Our team will contact you about the next steps.</p>
+</main>
+<script src="js/supabase-config.js"></script>
+<script>
+(() => {
+"use strict";
+const params = new URLSearchParams(location.hash.replace(/^#/,""));
+const token = params.get("token") || "";
+let decision = params.get("decision") || "";
+const heading = document.getElementById("heading");
+const intro = document.getElementById("intro");
+const panel = document.getElementById("decisionPanel");
+const msg = document.getElementById("message");
+const confirmBtn = document.getElementById("confirmBtn");
+const changeBtn = document.getElementById("changeBtn");
+function show(text,type){msg.textContent=text;msg.className="message "+type;}
+function render(){
+  if(!/^[a-f0-9]{64}$/i.test(token) || !["accepted","declined"].includes(decision)){
+    panel.classList.add("hidden");show("This response link is incomplete or invalid. Please open the original quotation email or contact Singh's Resin Art.","error");return;
+  }
+  heading.textContent=decision==="accepted"?"Accept this quotation?":"Decline this quotation?";
+  intro.textContent=decision==="accepted"
+    ?"Please confirm that you accept the quotation. You can add a comment before submitting."
+    :"Please confirm that you wish to decline this quotation. You can add a reason or comment before submitting.";
+  confirmBtn.textContent=decision==="accepted"?"Confirm acceptance":"Confirm decline";
+  show("","");msg.className="message";
+}
+changeBtn.addEventListener("click",()=>{
+  decision=decision==="accepted"?"declined":"accepted";
+  params.set("decision",decision);
+  history.replaceState(null,"",location.pathname+location.search+"#"+params.toString());
+  render();
+});
+confirmBtn.addEventListener("click",async()=>{
+  if(confirmBtn.disabled)return;
+  confirmBtn.disabled=true;changeBtn.disabled=true;
+  show("Submitting your response…","");
+  try{
+    const response=await fetch(`${SUPABASE_URL}/functions/v1/respond-custom-quotation`,{
+      method:"POST",
+      headers:{"Content-Type":"application/json","apikey":SUPABASE_PUBLISHABLE_KEY},
+      body:JSON.stringify({token,decision,comment:document.getElementById("comment").value})
+    });
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok||!data.success)throw new Error(data.error||"We could not record your response. Please contact our team.");
+    panel.classList.add("hidden");
+    heading.textContent="Thank you";
+    intro.textContent=data.decision==="accepted"
+      ?`Your acceptance of quotation v${data.quotation_version} for ${data.order_number} has been recorded. Our team will contact you to discuss order confirmation.`
+      :`Your decision to decline quotation v${data.quotation_version} for ${data.order_number} has been recorded. Our team will contact you if needed.`;
+    show("Your response has been recorded successfully.","success");
+    // Remove the one-time secret from the visible URL after successful submission.
+    history.replaceState(null,"",location.pathname+location.search);
+  }catch(error){
+    show(error.message||"Unable to submit your response.","error");
+    confirmBtn.disabled=false;changeBtn.disabled=false;
+  }
+});
+render();
+})();
+</script>
+</body>
+</html>
